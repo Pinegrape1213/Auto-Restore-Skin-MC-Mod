@@ -4,10 +4,6 @@
 build/
 out/
 classes/
-gradle/
-gradlew
-gradlew.bat
-.gitattributes
 
 # eclipse
 
