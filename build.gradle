@@ -1,0 +1,111 @@
+import groovy.json.JsonSlurper
+import java.nio.charset.StandardCharsets
+
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = "${project.mod_version}-${project.minecraft_version}"
+group = project.maven_group
+
+base {
+	archivesName = "ARS"
+}
+
+def getLatestModrinthVersion(String projectSlug, String fallback) {
+	try {
+		def gameVersionsParam = URLEncoder.encode("[\"${project.minecraft_version}\"]", StandardCharsets.UTF_8)
+		def apiUrl = "https://api.modrinth.com/v2/project/${projectSlug}/version?loaders=%5B%22fabric%22%5D&game_versions=${gameVersionsParam}"
+		def connection = URI.create(apiUrl).toURL().openConnection() as HttpURLConnection
+		connection.setRequestMethod("GET"); connection.setConnectTimeout(5000); connection.setReadTimeout(5000)
+		connection.setRequestProperty("User-Agent", "pinegrape1213/auto-restore-skin/${project.mod_version}")
+
+		if (connection.responseCode == 200) {
+			def versions = new JsonSlurper().parseText(connection.inputStream.text) as List
+			if (versions != null && !versions.isEmpty()) {
+				def latestVersion = versions[0]['version_number'] as String
+				println "[ARS Gradle] Found latest ${projectSlug} version: ${latestVersion}"
+				return latestVersion
+			}
+		}
+	} catch (Exception e) {
+		println "[ARS Gradle] Failed to fetch version from Modrinth API (${e.message}), using fallback: ${fallback}"
+	}
+	return fallback
+}
+
+def nbtacVersion = getLatestModrinthVersion("nbt-autocomplete", "2.1-fabric-26.1.2")
+
+repositories {
+	maven {
+		url = "https://api.modrinth.com/maven"
+		content {
+			includeGroup "maven.modrinth"
+		}
+	}
+	maven {
+		url = "https://maven.terraformersmc.com/releases/"
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"auto-restore-skin-pinegrape1213" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	implementation "maven.modrinth:nbt-autocomplete:${nbtacVersion}"
+
+	implementation "com.terraformersmc:modmenu:18.0.2"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+publishing {
+	publications {
+		create("mavenJava", MavenPublication) {
+			from components.java
+		}
+	}
+	repositories {
+	}
+}

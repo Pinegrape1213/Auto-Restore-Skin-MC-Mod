@@ -1,0 +1,5 @@
+package net.pinegrape1213.ars.skin;
+
+public enum SkinStatus {
+    DOWNLOADING, MINECRAFT_SKIN, ELY_SKIN, TLAUNCHER_SKIN, SERVER_SKIN, CUSTOM_URL_SKIN, NO_SKIN, NO_INTERNET, ERROR
+}

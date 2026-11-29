@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "net.pinegrape1213.ars.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ServerPlayerMixin",
+		"MannequinProviderMixin",
+		"SummonCommandMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
