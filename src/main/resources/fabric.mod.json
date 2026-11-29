@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "auto-restore-skin",
+	"version": "${version}",
+	"name": "Auto Restore Skin",
+	"description": "Restore missing player skins from alternative launchers and skin services with local caching and world storage.",
+	"authors": [
+		"Pinegrape1213"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/auto-restore-skin",
+		"sources": "https://github.com/Pinegrape1213/Auto-Restore-Skin-MC-Mod",
+		"issues": "https://github.com/Pinegrape1213/Auto-Restore-Skin-MC-Mod/issues"
+	},
+	"license": "ARR",
+	"icon": "assets/auto-restore-skin/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"net.pinegrape1213.ars.ARSMain"
+		],
+		"client": [
+          "net.pinegrape1213.ars.client.ARSClient"
+		],
+		"modmenu": [
+			"net.pinegrape1213.ars.client.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"ars-pinegrape1213.mixins.json",
+		{
+			"config": "ars-pinegrape1213.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"minecraft": "26.2",
+		"fabricloader": ">=0.19.3",
+		"fabric-api": "*",
+		"java": ">=25"
+	}
+}

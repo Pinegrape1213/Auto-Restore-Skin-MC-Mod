@@ -1,0 +1,57 @@
+# gradle
+
+.gradle/
+build/
+out/
+classes/
+.gitattributes
+
+# eclipse
+
+*.launch
+
+# idea
+
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+
+# macos
+
+*.DS_Store
+
+# fabric
+
+run/
+
+# java
+
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# auto restore skin
+
+src/client/java/net/pinegrape1213/ars/client/scan/SkinNsfwScanner.java
+src/client/java/net/pinegrape1213/ars/client/scan/SkinScanResult.java
+src/client/java/net/pinegrape1213/ars/client/storage/StorageFileHasher.java
+src/client/java/net/pinegrape1213/ars/client/storage/StorageFileState.java
+src/client/java/net/pinegrape1213/ars/client/storage/StorageFileResult.java
+src/client/java/net/pinegrape1213/ars/client/command/DeleteCommand.java
+src/client/java/net/pinegrape1213/ars/client/command/ScanNpcCommand.java
+src/client/java/net/pinegrape1213/ars/client/command/ScanUrlCommand.java
+src/client/java/net/pinegrape1213/ars/client/command/ScanUrlFileCommand.java
+src/main/resources/assets/auto-restore-skin/icon2.png
+src/main/resources/assets/auto-restore-skin/icon3.png
+src/main/resources/assets/auto-restore-skin/textures/no_skin2.png
+ARS 1.1 27-11-2026.zip

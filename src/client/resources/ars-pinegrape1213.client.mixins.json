@@ -1,0 +1,29 @@
+{
+	"required": true,
+	"package": "net.pinegrape1213.ars.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractClientPlayerMixin",
+		"ChatComponentAccessor",
+		"ChatScreenMixin",
+		"ClientMannequinAccessor",
+		"ClientMannequinMixin",
+		"ClientMannequinSkinAccessor",
+		"EditBoxMixin",
+		"MannequinAccessor",
+		"PauseScreenMixin",
+		"PlayerInfoMixin",
+		"PlayerSkinRenderCacheAccessor",
+		"ResolvableProfileDynamicMixin",
+		"ScreenAccessor",
+		"SkinManagerAccessor",
+		"SkinManagerMixin",
+		"TextureManagerAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
